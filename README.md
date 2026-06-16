@@ -1,74 +1,45 @@
-# Welcome to React Router!
+# Auton Docs
 
-A modern, production-ready template for building full-stack React applications using React Router.
+Documentation site for [Auton](https://www.autonaisol.xyz) — the derivatives layer for decentralized compute.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+Built with React Router 7, Tailwind CSS v4, and SSR.
 
-## Features
-
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
-
-## Getting Started
-
-### Installation
-
-Install the dependencies:
+## Getting started
 
 ```bash
 pnpm install
-```
-
-### Development
-
-Start the development server with HMR:
-
-```bash
 pnpm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+Dev server: `http://localhost:5173`
 
-## Building for Production
+## Scripts
 
-Create a production build:
-
-```bash
-pnpm run build
-```
+| Command | Description |
+|---------|-------------|
+| `pnpm run dev` | Start dev server with HMR |
+| `pnpm run build` | Production build |
+| `pnpm run start` | Serve production build |
+| `pnpm run typecheck` | Generate route types and run TypeScript |
 
 ## Deployment
 
-### Docker Deployment
-
-To build and run using Docker:
+### Node
 
 ```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
+pnpm install
+pnpm run build
+pnpm run start
 ```
 
-The containerized application can be deployed to any platform that supports Docker, including:
+### Docker
 
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
+```bash
+docker build -t auton-docs .
+docker run -p 3000:3000 auton-docs
+```
 
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `pnpm run build`
+Deploy the output of `pnpm run build`:
 
 ```
 ├── package.json
@@ -78,10 +49,54 @@ Make sure to deploy the output of `pnpm run build`
 │   └── server/    # Server-side code
 ```
 
-## Styling
+## Project structure
 
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
+```
+app/
+├── components/
+│   ├── doc-page.tsx      # Page wrapper with prev/next nav
+│   └── docs-shell.tsx    # Layout, sidebar, TOC, header
+├── lib/
+│   └── navigation.ts     # Nav items, slugs, section IDs
+├── routes/               # One file per docs page
+├── app.css               # Tailwind + docs prose styles
+└── root.tsx              # Fonts, favicons, HTML shell
+public/
+├── favicon.ico
+├── og-image.png
+└── logos/                # Favicon variants
+```
 
----
+## Adding or editing pages
 
-Built with ❤️ using React Router.
+1. Add the page metadata to `app/lib/navigation.ts` (`DOC_PAGES`).
+2. Create a route file in `app/routes/`.
+3. Register the route in `app/routes.ts`.
+4. Use `<DocPage page={page}>` and section headings with matching `id` attributes for the table of contents.
+
+Example section heading:
+
+```tsx
+<h2 id="how-it-works">How it works</h2>
+```
+
+## Docs pages
+
+- What is Auton?
+- Why Auton matters
+- How it works
+- Architecture
+- The $AUTO Token
+- Staking
+- Markets
+- Gateway
+- API
+- User Guide
+- Provider Guide
+
+## Links
+
+- App: [autonaisol.xyz](https://www.autonaisol.xyz)
+- API: [api.autonaisol.xyz](https://api.autonaisol.xyz)
+- X: [@autonai_sol](https://x.com/autonai_sol)
+- Telegram: [t.me/autonia_sol](https://t.me/autonia_sol)
