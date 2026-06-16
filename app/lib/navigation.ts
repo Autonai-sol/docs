@@ -110,6 +110,26 @@ export const DOC_PAGES: DocPage[] = [
     ],
   },
   {
+    slug: "/agents",
+    title: "For Agents",
+    navLabel: "For Agents",
+    description:
+      "Connect AI agents, bots, and automations to Auton via the OpenAI-compatible gateway.",
+    sections: [
+      { id: "quick-start", title: "Quick start" },
+      { id: "base-url", title: "Base URL" },
+      { id: "curl", title: "curl" },
+      { id: "openai-sdk", title: "OpenAI SDK" },
+      { id: "streaming", title: "Streaming" },
+      { id: "supported-models", title: "Supported models" },
+      { id: "agent-frameworks", title: "Agent frameworks" },
+      { id: "errors", title: "Error responses" },
+      { id: "env-vars", title: "Environment variables" },
+      { id: "billing-agents", title: "Billing for agents" },
+      { id: "health", title: "Health checks" },
+    ],
+  },
+  {
     slug: "/api",
     title: "API",
     navLabel: "API",

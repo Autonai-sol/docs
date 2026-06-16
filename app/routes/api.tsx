@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { DocPage } from "../components/doc-page";
 import { getDocPage } from "../lib/navigation";
 import type { Route } from "./+types/api";
@@ -44,6 +45,22 @@ export default function Api() {
             </td>
             <td>—</td>
             <td>Verify signature, issue JWT</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td>
+              <code>/api/v1/config</code>
+            </td>
+            <td>—</td>
+            <td>Public chain config (mint, vault, decimals)</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td>
+              <code>/health</code>
+            </td>
+            <td>—</td>
+            <td>Service health</td>
           </tr>
         </tbody>
       </table>
@@ -117,6 +134,10 @@ export default function Api() {
       </table>
 
       <h2 id="gateway-api">Gateway</h2>
+      <p>
+        OpenAI-compatible inference proxy. See{" "}
+        <Link to="/agents">For Agents</Link> for integration examples.
+      </p>
       <table>
         <thead>
           <tr>

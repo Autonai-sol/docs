@@ -9,6 +9,7 @@ export default [
   route("staking", "routes/staking.tsx"),
   route("markets", "routes/markets.tsx"),
   route("gateway", "routes/gateway.tsx"),
+  route("agents", "routes/agents.tsx"),
   route("api", "routes/api.tsx"),
   route("user-guide", "routes/user-guide.tsx"),
   route("provider-guide", "routes/provider-guide.tsx"),

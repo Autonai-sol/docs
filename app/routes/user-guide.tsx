@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { DocPage } from "../components/doc-page";
 import { getDocPage } from "../lib/navigation";
 import type { Route } from "./+types/user-guide";
@@ -45,6 +46,10 @@ export default function UserGuide() {
         Configure your OpenAI-compatible client with the Auton gateway base URL
         and your API key. Send chat completion requests as normal. Token usage
         deducts from your forward balance at the locked rate you purchased.
+      </p>
+      <p>
+        See <Link to="/agents">For Agents</Link> for curl, OpenAI SDK, LangChain,
+        streaming, and error handling examples.
       </p>
     </DocPage>
   );

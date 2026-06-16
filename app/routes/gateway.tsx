@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { DocPage } from "../components/doc-page";
 import { getDocPage } from "../lib/navigation";
 import type { Route } from "./+types/gateway";
@@ -19,6 +20,10 @@ export default function Gateway() {
         client at it — balances deduct per token from your forward compute
         balance.
       </p>
+      <p>
+        For step-by-step agent integration (OpenAI SDK, LangChain, streaming,
+        error handling), see <Link to="/agents">For Agents</Link>.
+      </p>
 
       <h2 id="compatibility">Compatibility</h2>
       <p>
@@ -35,14 +40,18 @@ export default function Gateway() {
 
       <h2 id="auth">Authentication</h2>
       <p>
-        Create API keys in the dashboard. Keys are hashed at rest and passed as
-        Bearer tokens. Each key is tied to your wallet and forward balances.
+        Create API keys in the{" "}
+        <a href="https://www.autonaisol.xyz/dashboard" target="_blank" rel="noopener noreferrer">
+          dashboard
+        </a>
+        . Keys start with <code>auton_sk_</code>, are hashed at rest, and passed
+        as Bearer tokens. Each key is tied to your wallet and forward balances.
       </p>
 
       <h2 id="billing">Billing</h2>
       <p>
         Usage is metered per token against your locked rate. When a forward
-        balance hits zero, requests return an insufficient balance error —
+        balance hits zero, requests return <code>402 Payment Required</code> —
         purchase more capacity on the marketplace to continue.
       </p>
     </DocPage>

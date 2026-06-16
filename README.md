@@ -90,6 +90,7 @@ Example section heading:
 - Staking
 - Markets
 - Gateway
+- For Agents
 - API
 - User Guide
 - Provider Guide
